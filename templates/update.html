@@ -1,0 +1,35 @@
+<!-- As a heading -->
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1">Employee Crud</span>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="row mt-5">
+        <h2>Upadte Employee Details</h2>
+        <form action="/update/{{d.id}}" method="POST">{% csrf_token %}
+          <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" value="{{d.name}}" placeholder="Enter employee Name" name="name">
+          </div>
+          <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label">Email</label>
+            <input type="email" class="form-control" value={{d.email}} placeholder="Enter Student Email" name="email">
+          </div>
+          <div class="mb-3">
+            <label for="age" class="form-label">Age</label>
+            <input type="number" class="form-control" value={{d.age}} placeholder="Enter Student Age" name="age">
+          </div>
+
+
+          <label for="gender">Gender</label>
+          <select class="form-select" id="gender" name="gender" aria-label="Default select example">
+            <option selected>{{d.gender}}</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+          <button type="submit" class="btn btn-primary mt-2 w-100">Update</button>
+        </form>
+      </div>
+    </div>
+  </div>
